@@ -16,7 +16,7 @@ var _tab_buttons: Dictionary = {}
 var _current_tab: String = ""
 var _current_panel: PanelBase = null
 var _built: bool = false
-var _last_tick: int = -1
+var _banner: Label = null
 
 
 func _ready() -> void:
@@ -96,6 +96,9 @@ func refresh_all() -> void:
 		if _current_panel == panel:
 			panel.refresh()
 	(get_node("%EvidenceDrawer") as EvidenceDrawer).refresh()
+	if _banner != null:
+		_banner.text = _banner_text()
+		_banner.visible = _banner.text != ""
 
 	var review := _panels.has("Review") and session.state.phase == "review"
 	for tab in _tab_buttons:
@@ -129,12 +132,26 @@ func _build() -> void:
 		_tab_buttons[tab] = tab_button
 
 	(get_node("%AlertTeam") as Button).pressed.connect(_on_alert_pressed)
+	_build_banner()
+
+
+## The deadline banner sits directly under the top bar and above the panels, so
+## it can never cover the alert control (design document §2.1).
+func _build_banner() -> void:
+	var root := get_node("Root") as VBoxContainer
+	_banner = Label.new()
+	_banner.name = "UrgencyBanner"
+	_banner.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_banner.visible = false
+	root.add_child(_banner)
+	root.move_child(_banner, 1)
 
 
 func _panel_scripts() -> Dictionary:
 	return {
 		"Chart": preload("res://ui/panels/chart_panel.gd"),
 		"Interview": preload("res://ui/panels/interview_panel.gd"),
+		"Investigations": preload("res://ui/panels/investigations_panel.gd"),
 	}
 
 
@@ -188,6 +205,17 @@ func _status_text() -> String:
 	if session.state.phase == "review":
 		return "Consultation finished."
 	return "Under your consultation."
+
+
+func _banner_text() -> String:
+	if session == null:
+		return ""
+	match session.state.urgency:
+		"warning":
+			return "The team expects to hear from you about Emily's household."
+		"takeover":
+			return "The team has taken responsibility for the assessment."
+	return ""
 
 
 func _alert_action_id() -> String:
