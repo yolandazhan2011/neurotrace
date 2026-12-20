@@ -91,10 +91,15 @@ func test_every_item_carries_outcome_specific_feedback() -> void:
 	var missed := RubricEvaluator.evaluate(SessionState.new(), _content())
 	for item in met["items"]:
 		h.ok(str(item["feedback"]) != "", "a met item explains what was done well: %s" % str(item["id"]))
+		h.ok(bool(item["met"]), "the strong state meets every item: %s" % str(item["id"]))
 		h.eq(item["awarded"], item["points"], "a met item is awarded its points")
+	var missed_count := 0
 	for item in missed["items"]:
 		h.ok(str(item["feedback"]) != "", "a missed item explains what was missed: %s" % str(item["id"]))
-		h.eq(item["awarded"], 0, "a missed item is awarded nothing")
+		if not bool(item["met"]):
+			missed_count += 1
+			h.eq(item["awarded"], 0, "a missed item is awarded nothing: %s" % str(item["id"]))
+	h.eq(missed_count, 14, "an untouched attempt misses fourteen of the fifteen items")
 
 
 func _missed(rubric: Dictionary) -> String:

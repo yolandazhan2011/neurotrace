@@ -352,9 +352,7 @@ func _settle_rules(working: SessionState, notices: Array) -> bool:
 func _finish(working: SessionState) -> void:
 	working.phase = "review"
 	working.outcome_id = _resolve_outcome(working)
-	# The frozen rubric arrives with RubricEvaluator in the next task; freezing
-	# the attempt and picking the outcome is what this step owns.
-	working.rubric = {}
+	working.rubric = RubricEvaluator.evaluate(working, content)
 	working.log.append({"tick": working.tick, "kind": "review", "id": working.outcome_id})
 
 
