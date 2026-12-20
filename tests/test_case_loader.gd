@@ -117,10 +117,10 @@ func test_missing_file_reports_path() -> void:
 	h.ok(not result["ok"], "a missing case directory fails to load")
 	h.ok(str(result["errors"][0]).contains("does_not_exist"), "the error names the path")
 
-
-# --- enabled in Task 7, once the case exists -------------------------------
-# func test_load_case_reads_a_real_directory() -> void:
-#	var result := CaseLoader.load_case("res://content/cases/c01")
-#	h.ok(result["ok"], str(result["errors"]))
-#	h.eq(result["case"]["manifest"]["budget"], 8, "the budget comes from the manifest")
-#	h.eq(result["case"]["investigations"].size(), 5, "five investigations are authored")
+func test_load_case_reads_a_real_directory() -> void:
+	var result := CaseLoader.load_case("res://content/cases/c01")
+	h.ok(result["ok"], str(result["errors"]))
+	h.eq(result["case"]["manifest"]["budget"], 8, "the budget comes from the manifest")
+	h.eq((result["case"]["investigations"] as Dictionary).size(), 5, "five investigations are authored")
+	h.eq((result["case"]["rubric"]["items"] as Array).size(), 15, "fifteen rubric items are authored")
+	h.eq((result["case"]["outcomes"] as Array).size(), 4, "four outcomes are authored")

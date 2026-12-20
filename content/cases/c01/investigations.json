@@ -1,0 +1,92 @@
+[
+  {
+    "id": "c01.order_cohb",
+    "kind": "order",
+    "label": "Carboxyhaemoglobin, venous",
+    "prompt": "Blood is taken and sent for a measurement of how much haemoglobin is carrying carbon monoxide.",
+    "limitations": "It reports exposure at the moment of the sample. It cannot tell you where the exposure happened, and a level taken after oxygen has started will read lower than the level on arrival.",
+    "when": {},
+    "duration": 0,
+    "cost": 6,
+    "delay": 4,
+    "repeat": "never",
+    "start": [],
+    "complete": [
+      {
+        "reveal": "c01.result_cohb"
+      }
+    ]
+  },
+  {
+    "id": "c01.order_vbg",
+    "kind": "order",
+    "label": "Venous blood gas",
+    "prompt": "A venous sample is analysed for acid-base balance and lactate.",
+    "limitations": "It says nothing about carbon monoxide. Normal values do not exclude an exposure.",
+    "when": {},
+    "duration": 0,
+    "cost": 2,
+    "delay": 2,
+    "repeat": "never",
+    "start": [],
+    "complete": [
+      {
+        "reveal": "c01.result_vbg"
+      }
+    ]
+  },
+  {
+    "id": "c01.order_panel",
+    "kind": "order",
+    "label": "Generic screening panel",
+    "prompt": "A broad panel of routine blood tests is sent to the laboratory.",
+    "limitations": "It covers blood counts, electrolytes and liver enzymes. It does not measure carbon monoxide, so a normal result cannot exclude an exposure.",
+    "when": {},
+    "duration": 0,
+    "cost": 5,
+    "delay": 3,
+    "repeat": "never",
+    "start": [],
+    "complete": [
+      {
+        "reveal": "c01.result_panel"
+      }
+    ]
+  },
+  {
+    "id": "c01.order_ecg",
+    "kind": "order",
+    "label": "Twelve-lead ECG",
+    "prompt": "A tracing of the heart's electrical activity is recorded at the bedside.",
+    "limitations": "It shows the heart rhythm at that moment. It does not measure oxygen carriage.",
+    "when": {},
+    "duration": 0,
+    "cost": 1,
+    "delay": 1,
+    "repeat": "never",
+    "start": [],
+    "complete": [
+      {
+        "reveal": "c01.result_ecg"
+      }
+    ]
+  },
+  {
+    "id": "c01.order_glucose",
+    "kind": "order",
+    "label": "Capillary glucose",
+    "prompt": "A drop of blood from the fingertip is measured at the bedside.",
+    "limitations": "It reports glucose only. It cannot exclude an exposure or another cause of headache.",
+    "when": {},
+    "duration": 0,
+    "cost": 1,
+    "delay": 1,
+    "repeat": "never",
+    "start": [],
+    "complete": [
+      {
+        "reveal": "c01.result_glucose"
+      }
+    ]
+  }
+]

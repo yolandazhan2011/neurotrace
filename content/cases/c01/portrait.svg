@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Stylised portrait of a patient">
+  <rect width="256" height="256" fill="#eef1f5"/>
+  <path d="M128 176c-38 0-70 24-78 58v22h156v-22c-8-34-40-58-78-58z" fill="#5a6b85"/>
+  <path d="M128 168c-30 0-50-22-50-54v-18c0-26 22-46 50-46s50 20 50 46v18c0 32-20 54-50 54z" fill="#e8c3a8"/>
+  <path d="M78 96c0-30 22-50 50-50s50 20 50 50c0 4-4 6-6 2-4-14-20-22-44-22s-40 8-44 22c-2 4-6 2-6-2z" fill="#4a3a34"/>
+  <circle cx="106" cy="104" r="4" fill="#3a2f2a"/>
+  <circle cx="150" cy="104" r="4" fill="#3a2f2a"/>
+  <path d="M116 132q12 8 24 0" stroke="#a8735c" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>

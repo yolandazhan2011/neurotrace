@@ -1,0 +1,444 @@
+[
+  {
+    "id": "c01.ask_symptoms",
+    "kind": "ask",
+    "label": "What have you noticed?",
+    "when": {},
+    "duration": 1,
+    "cost": 0,
+    "repeat": "transcript_only",
+    "start": [],
+    "complete": [
+      { "reveal": "c01.symptom_headache" },
+      { "reveal": "c01.symptom_nausea" },
+      { "reveal": "c01.symptom_dizziness" }
+    ]
+  },
+  {
+    "id": "c01.ask_timing",
+    "kind": "ask",
+    "label": "When during the day is it worst?",
+    "when": {},
+    "duration": 1,
+    "cost": 0,
+    "repeat": "transcript_only",
+    "start": [],
+    "complete": [
+      { "reveal": "c01.timing_morning" }
+    ]
+  },
+  {
+    "id": "c01.ask_away",
+    "kind": "ask",
+    "label": "Does it change when you leave the house?",
+    "when": {},
+    "duration": 1,
+    "cost": 0,
+    "repeat": "transcript_only",
+    "start": [],
+    "complete": [
+      { "reveal": "c01.timing_away" },
+      { "reveal": "c01.work_pattern" }
+    ]
+  },
+  {
+    "id": "c01.ask_weekend",
+    "kind": "ask",
+    "label": "What about mornings you stay at home?",
+    "when": { "has_fact": "c01.timing_away" },
+    "duration": 1,
+    "cost": 0,
+    "repeat": "transcript_only",
+    "start": [],
+    "complete": [
+      { "reveal": "c01.timing_weekend" }
+    ]
+  },
+  {
+    "id": "c01.ask_household",
+    "kind": "ask",
+    "label": "Has anyone else at home felt unwell?",
+    "when": {},
+    "duration": 1,
+    "cost": 0,
+    "repeat": "transcript_only",
+    "start": [],
+    "complete": [
+      { "reveal": "c01.household_headache" }
+    ]
+  },
+  {
+    "id": "c01.ask_pets",
+    "kind": "ask",
+    "label": "Any changes in the pets?",
+    "when": { "has_fact": "c01.household_headache" },
+    "duration": 1,
+    "cost": 0,
+    "repeat": "transcript_only",
+    "start": [],
+    "complete": [
+      { "reveal": "c01.pets_lethargic" }
+    ]
+  },
+  {
+    "id": "c01.ask_home_changes",
+    "kind": "ask",
+    "label": "Has anything changed at home recently?",
+    "when": { "has_fact": "c01.household_headache" },
+    "duration": 1,
+    "cost": 0,
+    "repeat": "transcript_only",
+    "start": [],
+    "complete": [
+      { "reveal": "c01.heating_new" }
+    ]
+  },
+  {
+    "id": "c01.ask_fever",
+    "kind": "ask",
+    "label": "Have you had a fever?",
+    "when": {},
+    "duration": 1,
+    "cost": 0,
+    "repeat": "transcript_only",
+    "start": [],
+    "complete": [
+      { "reveal": "c01.no_fever" }
+    ]
+  },
+  {
+    "id": "c01.ask_meds",
+    "kind": "ask",
+    "label": "What medicines do you take?",
+    "when": {},
+    "duration": 1,
+    "cost": 0,
+    "repeat": "transcript_only",
+    "start": [],
+    "complete": [
+      { "reveal": "c01.no_med_change" }
+    ]
+  },
+  {
+    "id": "c01.ask_travel",
+    "kind": "ask",
+    "label": "Have you been away recently?",
+    "when": {},
+    "duration": 1,
+    "cost": 0,
+    "repeat": "transcript_only",
+    "start": [],
+    "complete": [
+      { "reveal": "c01.no_travel" }
+    ]
+  },
+  {
+    "id": "c01.ask_food",
+    "kind": "ask",
+    "label": "Has anything changed about what you eat?",
+    "when": {},
+    "duration": 1,
+    "cost": 0,
+    "repeat": "transcript_only",
+    "start": [],
+    "complete": [
+      { "reveal": "c01.no_new_food" }
+    ]
+  },
+  {
+    "id": "c01.call_husband",
+    "kind": "ask",
+    "label": "Ask her husband, with her permission",
+    "when": {},
+    "duration": 1,
+    "cost": 0,
+    "repeat": "transcript_only",
+    "start": [],
+    "complete": [
+      { "reveal": "c01.husband_call" },
+      { "reveal": "c01.household_headache" }
+    ]
+  },
+  {
+    "id": "c01.exam_neuro_action",
+    "kind": "examine",
+    "label": "Neurological examination",
+    "when": {},
+    "duration": 1,
+    "cost": 0,
+    "repeat": "transcript_only",
+    "start": [],
+    "complete": [
+      { "reveal": "c01.exam_neuro" }
+    ]
+  },
+  {
+    "id": "c01.exam_heent_action",
+    "kind": "examine",
+    "label": "Head, eyes, ears, nose and throat",
+    "when": {},
+    "duration": 1,
+    "cost": 0,
+    "repeat": "transcript_only",
+    "start": [],
+    "complete": [
+      { "reveal": "c01.exam_heent" }
+    ]
+  },
+  {
+    "id": "c01.alert_team",
+    "kind": "alert",
+    "label": "Alert team",
+    "when": { "not": { "has_flag": "takeover" } },
+    "duration": 0,
+    "cost": 0,
+    "repeat": "never",
+    "start": [],
+    "complete": [
+      { "flag": "alerted" },
+      { "cancel": "c01.deadline" },
+      { "reveal": "c01.team_ack" },
+      { "status": "none" }
+    ]
+  },
+  {
+    "id": "c01.co",
+    "kind": "plan",
+    "field": "plan_diagnosis",
+    "label": "Carbon monoxide exposure",
+    "when": {},
+    "duration": 0,
+    "cost": 0,
+    "repeat": "any",
+    "start": [],
+    "complete": []
+  },
+  {
+    "id": "c01.migraine",
+    "kind": "plan",
+    "field": "plan_diagnosis",
+    "label": "Migraine",
+    "when": {},
+    "duration": 0,
+    "cost": 0,
+    "repeat": "any",
+    "start": [],
+    "complete": []
+  },
+  {
+    "id": "c01.viral",
+    "kind": "plan",
+    "field": "plan_diagnosis",
+    "label": "A viral illness",
+    "when": {},
+    "duration": 0,
+    "cost": 0,
+    "repeat": "any",
+    "start": [],
+    "complete": []
+  },
+  {
+    "id": "c01.mech_transport",
+    "kind": "plan",
+    "field": "plan_mechanism",
+    "label": "Oxygen delivery and use inside the cell",
+    "when": {},
+    "duration": 0,
+    "cost": 0,
+    "repeat": "any",
+    "start": [],
+    "complete": []
+  },
+  {
+    "id": "c01.mech_synapse",
+    "kind": "plan",
+    "field": "plan_mechanism",
+    "label": "Neurotransmitter release at the synapse",
+    "when": {},
+    "duration": 0,
+    "cost": 0,
+    "repeat": "any",
+    "start": [],
+    "complete": []
+  },
+  {
+    "id": "c01.mech_channel",
+    "kind": "plan",
+    "field": "plan_mechanism",
+    "label": "Ion channels along the axon",
+    "when": {},
+    "duration": 0,
+    "cost": 0,
+    "repeat": "any",
+    "start": [],
+    "complete": []
+  },
+  {
+    "id": "c01.mech_receptor",
+    "kind": "plan",
+    "field": "plan_mechanism",
+    "label": "Activation of receptors on the receiving cell",
+    "when": {},
+    "duration": 0,
+    "cost": 0,
+    "repeat": "any",
+    "start": [],
+    "complete": []
+  },
+  {
+    "id": "c01.lim_oximeter",
+    "kind": "plan",
+    "field": "plan_limitation",
+    "label": "A normal pulse oximeter reading cannot exclude carbon monoxide poisoning.",
+    "when": {},
+    "duration": 0,
+    "cost": 0,
+    "repeat": "any",
+    "start": [],
+    "complete": []
+  },
+  {
+    "id": "c01.lim_panel",
+    "kind": "plan",
+    "field": "plan_limitation",
+    "label": "A screening panel does not measure every possible poison.",
+    "when": {},
+    "duration": 0,
+    "cost": 0,
+    "repeat": "any",
+    "start": [],
+    "complete": []
+  },
+  {
+    "id": "c01.lim_migraine",
+    "kind": "plan",
+    "field": "plan_limitation",
+    "label": "A migraine would not explain why her husband is unwell too.",
+    "when": {},
+    "duration": 0,
+    "cost": 0,
+    "repeat": "any",
+    "start": [],
+    "complete": []
+  },
+  {
+    "id": "c01.plan_oxygen",
+    "kind": "plan",
+    "field": "plan_interventions",
+    "label": "Start high-flow oxygen and move her to a monitored bay",
+    "when": {},
+    "duration": 0,
+    "cost": 0,
+    "repeat": "any",
+    "start": [],
+    "complete": []
+  },
+  {
+    "id": "c01.plan_cohb",
+    "kind": "plan",
+    "field": "plan_interventions",
+    "label": "Request an urgent carboxyhaemoglobin measurement",
+    "when": {},
+    "duration": 0,
+    "cost": 0,
+    "repeat": "any",
+    "start": [],
+    "complete": []
+  },
+  {
+    "id": "c01.plan_source_inspection",
+    "kind": "plan",
+    "field": "plan_interventions",
+    "label": "Ask responders to inspect the heating system before she goes home",
+    "when": {},
+    "duration": 0,
+    "cost": 0,
+    "repeat": "any",
+    "start": [],
+    "complete": []
+  },
+  {
+    "id": "c01.plan_household_check",
+    "kind": "plan",
+    "field": "plan_interventions",
+    "label": "Check the other people living in the same house",
+    "when": {},
+    "duration": 0,
+    "cost": 0,
+    "repeat": "any",
+    "start": [],
+    "complete": []
+  },
+  {
+    "id": "c01.plan_followup",
+    "kind": "plan",
+    "field": "plan_interventions",
+    "label": "Arrange follow-up with her own doctor",
+    "when": {},
+    "duration": 0,
+    "cost": 0,
+    "repeat": "any",
+    "start": [],
+    "complete": []
+  },
+  {
+    "id": "c01.plan_discharge_migraine",
+    "kind": "plan",
+    "field": "plan_interventions",
+    "label": "Reassure her and send her home with migraine advice",
+    "when": {},
+    "duration": 0,
+    "cost": 0,
+    "repeat": "any",
+    "start": [],
+    "complete": []
+  },
+  {
+    "id": "c01.plan_simple_analgesia",
+    "kind": "plan",
+    "field": "plan_interventions",
+    "label": "Give simple analgesia and observe",
+    "when": {},
+    "duration": 0,
+    "cost": 0,
+    "repeat": "any",
+    "start": [],
+    "complete": []
+  },
+  {
+    "id": "c01.exp_plain",
+    "kind": "plan",
+    "field": "plan_explanation",
+    "label": "Something in the air at home may be taking the place of oxygen in your blood. It is not your fault, and the team can start treating it now. We also need to make sure nobody else at home is breathing it.",
+    "when": {},
+    "duration": 0,
+    "cost": 0,
+    "repeat": "any",
+    "start": [],
+    "complete": []
+  },
+  {
+    "id": "c01.exp_jargon",
+    "kind": "plan",
+    "field": "plan_explanation",
+    "label": "The carboxyhaemoglobin fraction indicates competitive inhibition at the haem moiety.",
+    "when": {},
+    "duration": 0,
+    "cost": 0,
+    "repeat": "any",
+    "start": [],
+    "complete": []
+  },
+  {
+    "id": "c01.exp_blame",
+    "kind": "plan",
+    "field": "plan_explanation",
+    "label": "Your boiler should have been checked. This is a household maintenance problem, not an illness.",
+    "when": {},
+    "duration": 0,
+    "cost": 0,
+    "repeat": "any",
+    "start": [],
+    "complete": []
+  }
+]

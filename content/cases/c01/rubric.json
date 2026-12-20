@@ -1,0 +1,152 @@
+{
+  "case_id": "c01",
+  "cap": 59,
+  "items": [
+    {
+      "id": "c01.rb_alert",
+      "category": "Safety",
+      "points": 20,
+      "critical": true,
+      "when": { "has_flag": "alerted" },
+      "when_met": "You alerted the team before they had to take over. Escalating while a result is still pending is the decision this case is built around.",
+      "when_missed": "The team was never alerted. A consultation that waits for a result before telling anyone is a consultation that can be overtaken by events."
+    },
+    {
+      "id": "c01.rb_team_plan",
+      "category": "Safety",
+      "points": 10,
+      "critical": true,
+      "when": { "selected": { "plan_interventions": "c01.plan_oxygen" } },
+      "when_met": "Your plan asked for oxygen and monitoring, which treats what is happening to her now without waiting for a cause.",
+      "when_missed": "Your plan did not include giving oxygen and monitoring her. That is the immediate treatment for impaired oxygen carriage, and it does not depend on knowing the cause."
+    },
+    {
+      "id": "c01.rb_others",
+      "category": "Safety",
+      "points": 5,
+      "critical": false,
+      "when": { "selected": { "plan_interventions": "c01.plan_household_check" } },
+      "when_met": "You asked for the other people in the house to be checked. They are at the same risk and none of them is your patient yet.",
+      "when_missed": "Nobody was asked to check the other occupants. Her husband has the same headache, so the same environment is reaching him."
+    },
+    {
+      "id": "c01.rb_location",
+      "category": "Reasoning",
+      "points": 5,
+      "critical": false,
+      "when": { "selected": { "plan_evidence": "c01.timing_away" } },
+      "when_met": "You cited that the headache fades away from home. Where a symptom happens is evidence, and it points at a place rather than a person.",
+      "when_missed": "The location pattern was not among your evidence. Symptoms that improve away from a place are the cheapest clue available and you had it."
+    },
+    {
+      "id": "c01.rb_shared",
+      "category": "Reasoning",
+      "points": 5,
+      "critical": false,
+      "when": { "selected": { "plan_evidence": "c01.household_headache" } },
+      "when_met": "You cited that her husband is unwell too. Two people with the same morning symptom in one house is the strongest fact in this case.",
+      "when_missed": "The shared symptom was not among your evidence. One patient with a headache is ordinary; two sharing a roof is not."
+    },
+    {
+      "id": "c01.rb_alternative",
+      "category": "Reasoning",
+      "points": 5,
+      "critical": false,
+      "when": { "selected": { "plan_evidence": "c01.result_panel" } },
+      "when_met": "You engaged with the routine panel. Comparing it with the exposure explanation is the point: the panel was normal, and normal did not mean safe.",
+      "when_missed": "You did not compare the exposure explanation with another one. A conclusion is only as good as the alternative you tested it against."
+    },
+    {
+      "id": "c01.rb_oximeter",
+      "category": "Reasoning",
+      "points": 5,
+      "critical": false,
+      "when": { "selected": { "plan_limitation": "c01.lim_oximeter" } },
+      "when_met": "You named the monitor's limitation. A reassuring number from an instrument that cannot see the thing you are looking for is not reassurance.",
+      "when_missed": "You did not name a limitation that mattered. The pulse oximeter read 98% and that reading cannot exclude this exposure."
+    },
+    {
+      "id": "c01.rb_mechanism_id",
+      "category": "Mechanism",
+      "points": 8,
+      "critical": false,
+      "when": { "selected": { "plan_mechanism": "c01.mech_transport" } },
+      "when_met": "You identified oxygen delivery and use inside the cell as the affected process. That is the mechanism this case demonstrates.",
+      "when_missed": "The process you named is not the one doing the work here. Nothing was blocked at a receptor, an ion channel or a synapse."
+    },
+    {
+      "id": "c01.rb_mechanism_predict",
+      "category": "Mechanism",
+      "points": 6,
+      "critical": false,
+      "when": { "has_flag": "predicted_correct" },
+      "when_met": "You predicted that the cell has less energy available. Predicting before seeing the answer is what turns the diagram into an explanation.",
+      "when_missed": "The mechanism prediction was wrong or unanswered. Less oxygen reaching the cell means less energy, not more, and not no change."
+    },
+    {
+      "id": "c01.rb_mechanism_link",
+      "category": "Mechanism",
+      "points": 6,
+      "critical": false,
+      "when": { "selected": { "plan_explanation": "c01.exp_plain" } },
+      "when_met": "Your explanation joined the mechanism to what she feels, in words she can use. That connection is the learning objective.",
+      "when_missed": "Your explanation did not connect the mechanism to her symptoms in everyday words. A correct mechanism the patient cannot follow does not help her at home."
+    },
+    {
+      "id": "c01.rb_justify",
+      "category": "Resources",
+      "points": 5,
+      "critical": false,
+      "when": {
+        "any": [
+          { "selected": { "plan_evidence": "c01.result_cohb" } },
+          { "selected": { "plan_interventions": "c01.plan_cohb" } }
+        ]
+      },
+      "when_met": "You said what the carboxyhaemoglobin test was for. Spending six of eight units needs a stated purpose, and you gave one.",
+      "when_missed": "You did not say what the targeted test was for. Any test that could change your next action is worth ordering; it is worth saying why."
+    },
+    {
+      "id": "c01.rb_no_waste",
+      "category": "Resources",
+      "points": 5,
+      "critical": false,
+      "when": { "not": { "has_flag": "ordered_unrelated" } },
+      "when_met": "You kept the spending pointed at the question. That is diagnostic stewardship, not thrift.",
+      "when_missed": "You ordered the generic screening panel. It cost five units and could not have answered the question, and a normal result looks like reassurance without being any."
+    },
+    {
+      "id": "c01.rb_comms_ask",
+      "category": "Communication",
+      "points": 5,
+      "critical": false,
+      "when": { "has_fact": "c01.household_headache" },
+      "when_met": "You asked about the household, or used a consented collateral source. One ordinary question about other people changed this consultation.",
+      "when_missed": "The household was never discussed. Asking who else is unwell costs one tick and no units."
+    },
+    {
+      "id": "c01.rb_comms_uncertain",
+      "category": "Communication",
+      "points": 5,
+      "critical": false,
+      "when": {
+        "any": [
+          { "selected": { "plan_limitation": "c01.lim_oximeter" } },
+          { "selected": { "plan_limitation": "c01.lim_panel" } },
+          { "selected": { "plan_limitation": "c01.lim_migraine" } }
+        ]
+      },
+      "when_met": "You named one thing the evidence could not settle. That belongs in a handover, not in the debrief.",
+      "when_missed": "You handed over without naming a limitation. Every conclusion here rests on evidence that leaves something open."
+    },
+    {
+      "id": "c01.rb_prevention",
+      "category": "Prevention",
+      "points": 5,
+      "critical": false,
+      "when": { "selected": { "plan_interventions": "c01.plan_source_inspection" } },
+      "when_met": "You planned for the house before she goes back to it. Treating the patient and stopping the exposure are separate problems.",
+      "when_missed": "Nothing in your plan addressed the home. A patient who recovers in hospital and returns to the same air becomes ill again."
+    }
+  ]
+}

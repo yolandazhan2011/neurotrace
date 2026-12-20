@@ -1,0 +1,7 @@
+{
+  "carboxyhaemoglobin": "Haemoglobin with carbon monoxide bound to it instead of oxygen. A raised fraction shows exposure, not the amount of exposure or when it happened.",
+  "pulse oximetry": "An estimate of how much oxygen is bound to haemoglobin, from light passed through the skin. It cannot tell oxygen and carbon monoxide apart.",
+  "haemoglobin": "The molecule inside red blood cells that carries oxygen from the lungs to the rest of the body.",
+  "lactate": "A product of metabolism that rises when cells cannot use oxygen normally. Useful, but not specific to any one cause.",
+  "differential diagnosis": "The list of explanations still in play, kept open until evidence separates them."
+}
