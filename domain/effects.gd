@@ -46,6 +46,8 @@ static func apply_one(effect: Dictionary, state: SessionState, notice_sink: Arra
 
 	if effect.has("takeover") and bool(effect["takeover"]):
 		state.urgency = "takeover"
+		# Content and UI both key off the flag, so a stage that has ended stays ended.
+		state.flags["takeover"] = true
 		return
 
 	if effect.has("notice"):
