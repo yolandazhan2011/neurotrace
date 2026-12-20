@@ -6,7 +6,7 @@ func test_discover_records_first_tick_and_later_corroboration() -> void:
 	h.ok(s.discover("c01.household_headache", 2), "the first discovery succeeds")
 	h.ok(not s.discover("c01.household_headache", 5), "a second discovery reports it was already known")
 	h.eq(s.facts["c01.household_headache"], 2, "the first discovery tick is preserved")
-	h.eq(s.corroboration["c01.household_headache"], [5] as Array[int], "later corroboration is kept separately")
+	h.eq(s.corroboration["c01.household_headache"], [5], "later corroboration is kept separately")
 	h.ok(s.has_fact("c01.household_headache"), "the fact is known")
 
 
