@@ -5,6 +5,9 @@ extends PanelBase
 ## The patient's outcome comes first, then the decision timeline, then the marks.
 ## Each deduction is paired with the feedback the case authored for it, and a
 ## capped result shows both the capped and the raw value with the cause.
+##
+## The body is rebuilt on every refresh, because the same panel instance is reused
+## for a replay or a new attempt and must never show the previous attempt's marks.
 
 const BAND_WORDS := {
 	"independent": "independent completion",
@@ -12,36 +15,63 @@ const BAND_WORDS := {
 	"guided": "guided practice",
 }
 
+var _body: VBoxContainer = null
+
 
 func title() -> String:
 	return "Review"
 
 
 func build() -> void:
+	var column := _column(6)
+	add_child(column)
+	_fill(column)
+
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(scroll)
-	_fill(scroll)
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	column.add_child(scroll)
 
-	var column := _column(10)
-	column.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.add_child(column)
+	_body = _column(10)
+	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.add_child(_body)
+
+	var start_again := _button("Start again", _on_start_again)
+	start_again.name = "StartAgain"
+	start_again.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	column.add_child(start_again)
+
+
+func refresh() -> void:
+	if _body == null or session == null:
+		return
+	for child in _body.get_children():
+		_body.remove_child(child)
+		child.free()
 
 	var outcome := _outcome()
-	column.add_child(_label("Consultation finished", true))
-	column.add_child(_label(str(outcome.get("epilogue", ""))))
-	column.add_child(_label(str(outcome.get("team_response", ""))))
+	_body.add_child(_label("Consultation finished", true))
+	_body.add_child(_label(str(outcome.get("epilogue", ""))))
+	_body.add_child(_label(str(outcome.get("team_response", ""))))
 
-	column.add_child(_label("What happened, in order", true))
+	_body.add_child(_label("What happened, in order", true))
 	for entry in session.state.log:
 		var record: Dictionary = entry
-		column.add_child(_label("Tick %d · %s · %s" % [
+		_body.add_child(_label("Tick %d · %s · %s" % [
 			int(record.get("tick", 0)), str(record.get("kind", "")), str(record.get("id", "")),
 		]))
 
-	column.add_child(_label("Marks", true))
-	_add_marks(column)
-	column.add_child(_label("An educational simulation. Fictional patient. Not medical advice."))
+	_body.add_child(_label("Marks", true))
+	_add_marks(_body)
+	_body.add_child(_label("An educational simulation. Fictional patient. Not medical advice."))
+
+	var start_again := find_child("StartAgain", true, false) as Button
+	if start_again != null:
+		start_again.visible = session.state.phase == "review"
+
+
+func _on_start_again() -> void:
+	restart_requested.emit()
 
 
 func _add_marks(into: VBoxContainer) -> void:

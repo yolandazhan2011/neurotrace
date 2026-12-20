@@ -130,6 +130,7 @@ func _build() -> void:
 		tab_button.pressed.connect(_on_tab_pressed.bind(tab))
 		strip.add_child(tab_button)
 		_tab_buttons[tab] = tab_button
+		panel.restart_requested.connect(restart)
 
 	(get_node("%AlertTeam") as Button).pressed.connect(_on_alert_pressed)
 	_build_banner()

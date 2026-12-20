@@ -5,6 +5,8 @@ extends Control
 ## they never score, never reveal a fact the session has not discovered, and
 ## never hold clinical state of their own.
 
+signal restart_requested
+
 var session: CaseSession = null
 
 
