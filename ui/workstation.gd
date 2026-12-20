@@ -153,6 +153,8 @@ func _panel_scripts() -> Dictionary:
 		"Interview": preload("res://ui/panels/interview_panel.gd"),
 		"Investigations": preload("res://ui/panels/investigations_panel.gd"),
 		"Mechanisms": preload("res://ui/panels/mechanism_panel.gd"),
+		"Plan": preload("res://ui/panels/plan_panel.gd"),
+		"Review": preload("res://ui/panels/review_panel.gd"),
 	}
 
 

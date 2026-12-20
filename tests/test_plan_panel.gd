@@ -28,7 +28,7 @@ func _checkboxes(panel: PanelBase, prefix: String) -> Array:
 	var found: Array = []
 	for child in panel.find_children("*", "BaseButton", true, false):
 		var button := child as BaseButton
-		if str(button.name).begins_with(prefix):
+		if str(button.name).begins_with(prefix) and button.visible:
 			found.append(button)
 	return found
 
