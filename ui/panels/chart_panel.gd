@@ -63,10 +63,10 @@ func refresh() -> void:
 		_status.add_child(_label(_line(fact)))
 
 
+## The clock lives in the top bar only. A record says where it came from, not
+## when it arrived.
 func _line(fact: Dictionary) -> String:
-	return "Tick %d · %s — %s" % [
-		int(fact["tick"]), str(fact["source"]), str(fact["text"]),
-	]
+	return "%s — %s" % [str(fact["source"]).capitalize(), str(fact["text"])]
 
 
 func _known_facts(categories: Array) -> Array:

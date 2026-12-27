@@ -28,8 +28,14 @@ func _draw() -> void:
 	var carbon := Color(0.75, 0.30, 0.20)
 	var cell := Color(0.80, 0.85, 0.80)
 
-	draw_rect(Rect2(Vector2.ZERO, area), background)
-	draw_rect(Rect2(Vector2.ZERO, area), border, false, 1.0)
+	# The schematic is a printed figure dropped into a dark card, so it carries
+	# its own paper: rounded, bordered, and deliberately lighter than the surface.
+	var paper := StyleBoxFlat.new()
+	paper.bg_color = background
+	paper.border_color = border
+	paper.set_border_width_all(1)
+	paper.set_corner_radius_all(10)
+	draw_style_box(paper, Rect2(Vector2.ZERO, area))
 
 	var vessel_centre := Vector2(area.x * 0.25, area.y * 0.5)
 	var cell_centre := Vector2(area.x * 0.78, area.y * 0.5)

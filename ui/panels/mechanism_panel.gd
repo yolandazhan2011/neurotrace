@@ -23,8 +23,7 @@ func title() -> String:
 
 func build() -> void:
 	var column := _column(8)
-	add_child(column)
-	_fill(column)
+	_scroll(column)
 
 	column.add_child(_label(str(_mechanism().get("title", "Model")), true))
 
@@ -48,13 +47,9 @@ func build() -> void:
 	column.add_child(_detail)
 	column.add_child(_label(str(_mechanism().get("limit", ""))))
 
-	var scroll := ScrollContainer.new()
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	column.add_child(scroll)
 	_prediction = _column(6)
 	_prediction.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.add_child(_prediction)
+	column.add_child(_prediction)
 
 	var prediction_data := _prediction_data()
 	_prediction.add_child(_label(str(prediction_data.get("prompt", "")), true))

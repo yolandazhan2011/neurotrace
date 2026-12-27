@@ -19,8 +19,7 @@ func title() -> String:
 
 func build() -> void:
 	var column := _column(8)
-	add_child(column)
-	_fill(column)
+	_scroll(column)
 
 	_notice = _label("")
 	column.add_child(_notice)
@@ -36,14 +35,10 @@ func build() -> void:
 	_fill_actions(examine_list, "examine", _examine_buttons)
 
 	column.add_child(_label("Transcript", true))
-	var scroll := ScrollContainer.new()
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	column.add_child(scroll)
 
 	_transcript = _column(6)
 	_transcript.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.add_child(_transcript)
+	column.add_child(_transcript)
 
 
 func refresh() -> void:
@@ -106,8 +101,6 @@ func _render_transcript() -> void:
 
 	for entry in session.state.transcript:
 		var record: Dictionary = entry
-		_transcript.add_child(_label("Tick %d · %s" % [
-			int(record.get("tick", 0)), str(record.get("prompt", "")),
-		], true))
+		_transcript.add_child(_label(str(record.get("prompt", "")), true))
 		for line in record.get("lines", []):
 			_transcript.add_child(_label(str(line)))

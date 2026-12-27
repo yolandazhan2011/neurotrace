@@ -35,12 +35,36 @@ func _fill(node: Control) -> void:
 	node.size_flags_vertical = Control.SIZE_EXPAND_FILL
 
 
+## A panel scrolls as a whole. At comfortable text sizes a fixed column no longer
+## fits inside the card, and a control cut off by the window edge is worse than a
+## scroll bar (design document §2.1).
+func _scroll(node: Control) -> void:
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	add_child(scroll)
+	_fill(scroll)
+	scroll.add_child(node)
+	node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+
+## Caps a control whose own minimum width comes from data rather than layout. An
+## OptionButton is always as wide as its longest item, so one long explanation
+## would widen the whole panel past the card and clip everything else.
+func _capped(child: Control) -> Control:
+	var host := Control.new()
+	host.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	host.custom_minimum_size = Vector2(0, child.get_combined_minimum_size().y)
+	host.add_child(child)
+	child.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	return host
+
+
 func _label(text: String, heading: bool = false) -> Label:
 	var label := Label.new()
 	label.text = text
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	if heading:
-		label.add_theme_font_size_override("font_size", 17)
+		label.theme_type_variation = &"Headline"
 	return label
 
 

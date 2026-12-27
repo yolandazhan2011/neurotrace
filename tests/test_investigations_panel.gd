@@ -68,7 +68,7 @@ func test_ordering_disables_the_card_and_lists_the_result_as_pending() -> void:
 	h.ok(not order.disabled, "ordering is available first")
 	order.emit_signal("pressed")
 	h.ok(order.disabled, "an ordered investigation cannot be ordered again")
-	h.ok(_text(panel).contains("result due at tick 4"), "the pending row states its due tick")
+	h.ok(_text(panel).contains("result in 4 ticks"), "the pending row says what is left to wait")
 	h.ok(_text(panel).contains("Units spent 6 of 8"), "the spend is reported")
 	panel.free()
 

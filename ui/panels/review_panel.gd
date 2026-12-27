@@ -24,17 +24,12 @@ func title() -> String:
 
 func build() -> void:
 	var column := _column(6)
-	add_child(column)
-	_fill(column)
+	_scroll(column)
 
-	var scroll := ScrollContainer.new()
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	column.add_child(scroll)
 
 	_body = _column(10)
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.add_child(_body)
+	column.add_child(_body)
 
 	var start_again := _button("Start again", _on_start_again)
 	start_again.name = "StartAgain"
@@ -57,8 +52,8 @@ func refresh() -> void:
 	_body.add_child(_label("What happened, in order", true))
 	for entry in session.state.log:
 		var record: Dictionary = entry
-		_body.add_child(_label("Tick %d · %s · %s" % [
-			int(record.get("tick", 0)), str(record.get("kind", "")), str(record.get("id", "")),
+		_body.add_child(_label("%s · %s" % [
+			str(record.get("kind", "")), str(record.get("id", "")),
 		]))
 
 	_body.add_child(_label("Marks", true))

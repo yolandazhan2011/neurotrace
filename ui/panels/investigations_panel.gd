@@ -20,8 +20,7 @@ func title() -> String:
 
 func build() -> void:
 	var column := _column(8)
-	add_child(column)
-	_fill(column)
+	_scroll(column)
 
 	_budget = _label("")
 	column.add_child(_budget)
@@ -31,16 +30,13 @@ func build() -> void:
 
 	_advance = _button("Advance to next result", _on_advance_pressed)
 	_advance.name = "AdvanceButton"
+	_advance.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	column.add_child(_advance)
 
 	column.add_child(_label("Available", true))
-	var scroll := ScrollContainer.new()
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	column.add_child(scroll)
 	_cards = _column(10)
 	_cards.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.add_child(_cards)
+	column.add_child(_cards)
 
 	column.add_child(_label("Pending results", true))
 	_pending = _column(4)
@@ -114,6 +110,6 @@ func _render_pending() -> void:
 		var label: String = investigation_id
 		if record is Dictionary:
 			label = str((record as Dictionary).get("label", investigation_id))
-		_pending.add_child(_label("%s — result due at tick %d" % [
-			label, int(order.get("due_tick", 0)),
-		]))
+		var remaining := maxi(0, int(order.get("due_tick", 0)) - session.state.tick)
+		var when := "1 tick" if remaining == 1 else "%d ticks" % remaining
+		_pending.add_child(_label("%s — result in %s" % [label, when]))

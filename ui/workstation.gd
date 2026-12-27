@@ -20,6 +20,8 @@ var _banner: Label = null
 
 
 func _ready() -> void:
+	theme = AppTheme.build()
+	RenderingServer.set_default_clear_color(AppTheme.CANVAS)
 	var loaded := CaseLoader.load_case(CASE_PATH)
 	if not loaded["ok"]:
 		_show_author_error(loaded["errors"])
@@ -64,7 +66,7 @@ func select_tab(tab: String) -> void:
 	if _current_tab == tab and _current_panel != null:
 		_current_panel.refresh()
 		return
-	var host := get_node("%PanelHost") as MarginContainer
+	var host := get_node("%PanelHost") as PanelContainer
 	if _current_panel != null and _current_panel.get_parent() == host:
 		host.remove_child(_current_panel)
 	_current_tab = tab
@@ -82,7 +84,9 @@ func refresh_all() -> void:
 
 	var patient := _patient()
 	(get_node("%PatientLabel") as Label).text = str(patient.get("name", "Patient"))
-	(get_node("%StatusLabel") as Label).text = _status_text()
+	var status := get_node("%StatusLabel") as Label
+	status.text = _status_text()
+	status.add_theme_color_override("font_color", _status_color())
 	(get_node("%TickLabel") as Label).text = "Tick %d" % session.state.tick
 	(get_node("%UnitsLabel") as Label).text = "Units %d of %d" % [
 		session.state.units_spent, int(session.content["manifest"].get("budget", 0)),
@@ -98,7 +102,10 @@ func refresh_all() -> void:
 	(get_node("%EvidenceDrawer") as EvidenceDrawer).refresh()
 	if _banner != null:
 		_banner.text = _banner_text()
+		_banner.add_theme_color_override("font_color", _status_color())
 		_banner.visible = _banner.text != ""
+	var notice := get_node("%NoticeLabel") as Label
+	notice.visible = notice.text != ""
 
 	var review := _panels.has("Review") and session.state.phase == "review"
 	for tab in _tab_buttons:
@@ -125,6 +132,7 @@ func _build() -> void:
 		var tab_button := Button.new()
 		tab_button.text = tab
 		tab_button.toggle_mode = true
+		tab_button.theme_type_variation = &"TabButton"
 		tab_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		tab_button.custom_minimum_size = Vector2(150, 0)
 		tab_button.pressed.connect(_on_tab_pressed.bind(tab))
@@ -139,7 +147,7 @@ func _build() -> void:
 ## The deadline banner sits directly under the top bar and above the panels, so
 ## it can never cover the alert control (design document §2.1).
 func _build_banner() -> void:
-	var root := get_node("Root") as VBoxContainer
+	var root := get_node("%Root") as VBoxContainer
 	_banner = Label.new()
 	_banner.name = "UrgencyBanner"
 	_banner.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -188,7 +196,9 @@ func _on_committed(_view: Dictionary) -> void:
 # --- helpers ---------------------------------------------------------------
 
 func _notice(text: String) -> void:
-	(get_node("%NoticeLabel") as Label).text = text
+	var label := get_node("%NoticeLabel") as Label
+	label.text = text
+	label.visible = text != ""
 
 
 func _show_author_error(errors: PackedStringArray) -> void:
@@ -210,6 +220,17 @@ func _status_text() -> String:
 		return "Consultation finished."
 	return "Under your consultation."
 
+## Urgency is the one thing the top bar should shout about; everything else is
+## stated in the ordinary text colour (design document §2.1).
+func _status_color() -> Color:
+	if session == null:
+		return AppTheme.TEXT
+	match session.state.urgency:
+		"takeover":
+			return AppTheme.DANGER
+		"warning":
+			return AppTheme.WARNING
+	return AppTheme.TEXT_MUTED
 
 func _banner_text() -> String:
 	if session == null:

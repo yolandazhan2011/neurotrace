@@ -23,7 +23,7 @@ func _build() -> void:
 	custom_minimum_size = Vector2(WIDTH, 0)
 	var heading := Label.new()
 	heading.text = "Evidence"
-	heading.add_theme_font_size_override("font_size", 17)
+	heading.theme_type_variation = &"Headline"
 	add_child(heading)
 
 	var scroll := ScrollContainer.new()
@@ -33,7 +33,7 @@ func _build() -> void:
 	add_child(scroll)
 
 	_entries = VBoxContainer.new()
-	_entries.add_theme_constant_override("separation", 8)
+	_entries.add_theme_constant_override("separation", 14)
 	_entries.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(_entries)
 
@@ -49,15 +49,31 @@ func refresh() -> void:
 	if known.is_empty():
 		var empty := Label.new()
 		empty.text = "Nothing recorded yet."
+		empty.theme_type_variation = &"Muted"
 		empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_entries.add_child(empty)
 		return
 
 	for fact in known:
-		var entry := Label.new()
-		entry.text = "Tick %d · %s\n%s" % [int(fact["tick"]), str(fact["source"]), str(fact["text"])]
-		entry.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		_entries.add_child(entry)
+		_entries.add_child(_entry(fact))
+
+
+## One clue is a small header in the quiet colour and the statement in full
+## contrast, so the drawer can be skimmed by source instead of read top to bottom.
+func _entry(fact: Dictionary) -> Control:
+	var entry := VBoxContainer.new()
+	entry.add_theme_constant_override("separation", 2)
+
+	var meta := Label.new()
+	meta.text = str(fact["source"]).capitalize()
+	meta.theme_type_variation = &"Muted"
+	entry.add_child(meta)
+
+	var body := Label.new()
+	body.text = str(fact["text"])
+	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	entry.add_child(body)
+	return entry
 
 
 func _sorted_facts() -> Array:

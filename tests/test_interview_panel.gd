@@ -60,7 +60,7 @@ func test_asking_writes_the_reply_into_the_transcript() -> void:
 	(_by_text(panel)["Has anyone else at home felt unwell?"] as Button).emit_signal("pressed")
 	h.eq(panel.session.state.transcript.size(), 1, "the exchange is recorded once")
 	h.ok(_all_text(panel).contains("My husband also wakes up with a headache."), "the reply is readable")
-	h.ok(_all_text(panel).contains("Tick 1"), "the reply is stamped with its tick")
+	h.ok(not _all_text(panel).contains("Tick "), "the transcript carries no tick stamp")
 	panel.free()
 
 

@@ -96,6 +96,10 @@ func refresh() -> void:
 
 
 func _add_choice(into: VBoxContainer, heading: String, node_name: String, field: String) -> void:
+	if into.get_child_count() > 0:
+		var gap := Control.new()
+		gap.custom_minimum_size = Vector2(0, 10)
+		into.add_child(gap)
 	into.add_child(_label(heading, true))
 	var choice := OptionButton.new()
 	choice.name = node_name
@@ -106,7 +110,9 @@ func _add_choice(into: VBoxContainer, heading: String, node_name: String, field:
 		choice.add_item(str(option.get("label", "")))
 		choice.set_item_metadata(choice.item_count - 1, str(option.get("id", "")))
 	choice.item_selected.connect(_on_choice_selected.bind(choice))
-	into.add_child(choice)
+	choice.clip_text = true
+	choice.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	into.add_child(_capped(choice))
 
 
 func _on_choice_selected(index: int, choice: OptionButton) -> void:
