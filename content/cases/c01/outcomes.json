@@ -1,0 +1,35 @@
+[
+  {
+    "id": "c01.out_takeover",
+    "when": { "has_flag": "takeover" },
+    "epilogue": "The team took responsibility for Emily while the assessment was still open. She was moved to a monitored bay and treated, and she recovered. The household was not flagged by you, so nothing was arranged for the people still at home that evening.",
+    "team_response": "The consultant's note records that the escalation came from the nursing team, not the consultation service, and that the household had not been reported.",
+    "carry_forward": { "missed_escalation": true, "home_safety_addressed": false }
+  },
+  {
+    "id": "c01.out_alerted_co",
+    "when": {
+      "all": [
+        { "has_flag": "alerted" },
+        { "selected": { "plan_diagnosis": "c01.co" } }
+      ]
+    },
+    "epilogue": "Emily was treated with oxygen and recovered. You named a shared indoor exposure and the team acted on it before the result was needed. Treating her and stopping the exposure are two different problems, and the second one is the one that decides whether she comes back.",
+    "team_response": "The team records a carbon monoxide exposure and asks the environmental health team to assess the house before anyone returns to it.",
+    "carry_forward": { "missed_escalation": false, "home_safety_addressed": true }
+  },
+  {
+    "id": "c01.out_alerted_other",
+    "when": { "has_flag": "alerted" },
+    "epilogue": "Emily was treated with oxygen and the team took over her care. You alerted them early, which is the decision that mattered most. The final explanation did not name a shared indoor exposure, so the household was never formally flagged.",
+    "team_response": "The team treats the episode as it presents and notes that the cause was not established during the consultation.",
+    "carry_forward": { "missed_escalation": false, "home_safety_addressed": false }
+  },
+  {
+    "id": "c01.out_fallback",
+    "when": {},
+    "epilogue": "The handover was completed without alerting the team to a possible shared exposure. Emily was assessed and treated as her observations suggested, and nobody looked at the house. A morning headache that improves on the way to work is a pattern worth a second look.",
+    "team_response": "No escalation was recorded. The team continued ordinary care.",
+    "carry_forward": { "missed_escalation": true, "home_safety_addressed": false }
+  }
+]

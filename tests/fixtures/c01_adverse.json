@@ -1,0 +1,20 @@
+{
+  "name": "c01_adverse",
+  "comment": "Design document §5.4 adverse branch. Omit the alert, advance to the warning, advance again: the team takes over at the deadline tick and the consultation is frozen. An alert afterwards is refused rather than counted retroactively.",
+  "commands": [
+    { "type": "ask", "args": { "action_id": "c01.ask_household" } },
+    { "type": "advance", "args": {} },
+    { "type": "advance", "args": {} },
+    { "type": "alert", "args": { "action_id": "c01.alert_team" }, "expect_reject": true }
+  ],
+  "expect": {
+    "tick": 5,
+    "units_spent": 0,
+    "phase": "review",
+    "outcome_id": "c01.out_takeover",
+    "facts": ["c01.household_headache"],
+    "flags": ["takeover"],
+    "total": 10,
+    "band": "guided"
+  }
+}

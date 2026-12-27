@@ -1,0 +1,35 @@
+{
+  "name": "c01_main",
+  "comment": "Design document §5.4 main path. Questions cost one tick and no units; ordering costs no tick and the carboxyhaemoglobin result returns four ticks later; alerting is immediate and cancels the visible deadline.",
+  "commands": [
+    { "type": "ask", "args": { "action_id": "c01.ask_away" } },
+    { "type": "ask", "args": { "action_id": "c01.ask_timing" } },
+    { "type": "ask", "args": { "action_id": "c01.ask_household" } },
+    { "type": "alert", "args": { "action_id": "c01.alert_team" } },
+    { "type": "order", "args": { "investigation_id": "c01.order_cohb" } },
+    { "type": "ask", "args": { "action_id": "c01.ask_home_changes" } },
+    { "type": "advance", "args": {} },
+    { "type": "predict", "args": { "choice_id": "c01.mech_less_energy" } },
+    { "type": "plan", "args": { "field": "plan_diagnosis", "value": "c01.co" } },
+    { "type": "plan", "args": { "field": "plan_mechanism", "value": "c01.mech_transport" } },
+    { "type": "plan", "args": { "field": "plan_explanation", "value": "c01.exp_plain" } },
+    { "type": "plan", "args": { "field": "plan_limitation", "value": "c01.lim_oximeter" } },
+    { "type": "plan", "args": { "field": "plan_evidence", "value": "c01.timing_away" } },
+    { "type": "plan", "args": { "field": "plan_evidence", "value": "c01.household_headache" } },
+    { "type": "plan", "args": { "field": "plan_evidence", "value": "c01.result_cohb" } },
+    { "type": "plan", "args": { "field": "plan_interventions", "value": "c01.plan_oxygen" } },
+    { "type": "plan", "args": { "field": "plan_interventions", "value": "c01.plan_source_inspection" } },
+    { "type": "plan", "args": { "field": "plan_interventions", "value": "c01.plan_household_check" } },
+    { "type": "submit", "args": {} }
+  ],
+  "expect": {
+    "tick": 7,
+    "units_spent": 6,
+    "phase": "review",
+    "outcome_id": "c01.out_alerted_co",
+    "facts": ["c01.result_cohb", "c01.household_headache", "c01.timing_away", "c01.team_ack"],
+    "flags": ["alerted", "predicted_correct"],
+    "total": 95,
+    "band": "independent"
+  }
+}

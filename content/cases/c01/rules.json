@@ -1,0 +1,48 @@
+[
+  {
+    "id": "c01.rule_shared_deadline",
+    "once": true,
+    "when": {
+      "all": [
+        { "has_fact": "c01.household_headache" },
+        { "not": { "has_flag": "alerted" } }
+      ]
+    },
+    "effects": [
+      {
+        "schedule": {
+          "id": "c01.warning",
+          "in": 2,
+          "priority": 2,
+          "cancel_key": "c01.deadline",
+          "when": { "not": { "has_flag": "alerted" } },
+          "effects": [
+            { "status": "warning" },
+            { "notice": "The team expects to hear from you about Emily's household." }
+          ]
+        }
+      },
+      {
+        "schedule": {
+          "id": "c01.takeover",
+          "in": 4,
+          "priority": 2,
+          "cancel_key": "c01.deadline",
+          "when": { "not": { "has_flag": "alerted" } },
+          "effects": [
+            { "takeover": true },
+            { "notice": "The team has assumed responsibility for the assessment." }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "c01.rule_panel_ordered",
+    "once": true,
+    "when": { "started": "c01.order_panel" },
+    "effects": [
+      { "flag": "ordered_unrelated" }
+    ]
+  }
+]

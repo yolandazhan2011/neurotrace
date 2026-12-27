@@ -1,0 +1,22 @@
+{
+  "name": "c01_alternate",
+  "comment": "The consented collateral route: the household clue arrives from her husband, never from Emily. It must schedule the same single deadline, keep the same first-discovery tick, and earn the same communication credit.",
+  "commands": [
+    { "type": "ask", "args": { "action_id": "c01.call_husband" } },
+    { "type": "alert", "args": { "action_id": "c01.alert_team" } },
+    { "type": "plan", "args": { "field": "plan_diagnosis", "value": "c01.co" } },
+    { "type": "plan", "args": { "field": "plan_limitation", "value": "c01.lim_migraine" } },
+    { "type": "plan", "args": { "field": "plan_interventions", "value": "c01.plan_oxygen" } },
+    { "type": "plan", "args": { "field": "plan_interventions", "value": "c01.plan_household_check" } },
+    { "type": "submit", "args": {} }
+  ],
+  "expect": {
+    "tick": 1,
+    "units_spent": 0,
+    "phase": "review",
+    "outcome_id": "c01.out_alerted_co",
+    "facts": ["c01.household_headache", "c01.husband_call", "c01.team_ack"],
+    "flags": ["alerted"],
+    "band": "guided"
+  }
+}

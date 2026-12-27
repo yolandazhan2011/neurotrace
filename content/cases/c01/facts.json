@@ -1,0 +1,164 @@
+[
+  {
+    "id": "c01.referral",
+    "category": "chart",
+    "source": "team",
+    "text": "Referred by her own doctor with headaches that keep returning in the mornings."
+  },
+  {
+    "id": "c01.vitals",
+    "category": "chart",
+    "source": "team",
+    "text": "Temperature 36.8 °C. Pulse 92. Respiratory rate 18. Blood pressure 124/78."
+  },
+  {
+    "id": "c01.history",
+    "category": "chart",
+    "source": "team",
+    "text": "No history of recurrent headaches. No long-term illness. No regular prescription medicine."
+  },
+  {
+    "id": "c01.oximeter",
+    "category": "chart",
+    "source": "instrument",
+    "text": "Conventional pulse oximeter reads 98% on room air."
+  },
+  {
+    "id": "c01.symptom_headache",
+    "category": "symptom",
+    "source": "emily",
+    "text": "I wake up with a headache. By lunchtime I usually feel fine."
+  },
+  {
+    "id": "c01.symptom_nausea",
+    "category": "symptom",
+    "source": "emily",
+    "text": "I feel sick most mornings, but I have not been sick."
+  },
+  {
+    "id": "c01.symptom_dizziness",
+    "category": "symptom",
+    "source": "emily",
+    "text": "The room tilts a bit when I first stand up in the morning."
+  },
+  {
+    "id": "c01.no_fever",
+    "category": "symptom",
+    "source": "emily",
+    "text": "I have not had a fever. I checked."
+  },
+  {
+    "id": "c01.timing_morning",
+    "category": "symptom",
+    "source": "emily",
+    "text": "It is worst in the first hours after I wake up."
+  },
+  {
+    "id": "c01.timing_away",
+    "category": "symptom",
+    "source": "emily",
+    "text": "Once I have been at school for an hour or so it fades."
+  },
+  {
+    "id": "c01.timing_weekend",
+    "category": "symptom",
+    "source": "emily",
+    "text": "On mornings I stay at home it lasts much longer."
+  },
+  {
+    "id": "c01.work_pattern",
+    "category": "symptom",
+    "source": "emily",
+    "text": "At work I am usually fine by the middle of the morning."
+  },
+  {
+    "id": "c01.household_headache",
+    "category": "household",
+    "source": "emily",
+    "text": "My husband also wakes up with a headache."
+  },
+  {
+    "id": "c01.pets_lethargic",
+    "category": "household",
+    "source": "emily",
+    "text": "Our dog has been unusually sleepy all week."
+  },
+  {
+    "id": "c01.heating_new",
+    "category": "household",
+    "source": "emily",
+    "text": "The central heating was serviced and came back on about a week ago."
+  },
+  {
+    "id": "c01.no_travel",
+    "category": "symptom",
+    "source": "emily",
+    "text": "I have not been away. Same house, same job."
+  },
+  {
+    "id": "c01.no_new_food",
+    "category": "symptom",
+    "source": "emily",
+    "text": "Nothing new at home. Same meals."
+  },
+  {
+    "id": "c01.no_med_change",
+    "category": "symptom",
+    "source": "emily",
+    "text": "I take only my usual medicine, paracetamol."
+  },
+  {
+    "id": "c01.exam_neuro",
+    "category": "exam",
+    "source": "instrument",
+    "text": "Alert and oriented. No weakness, no numbness, no difficulty speaking. Both hands steady."
+  },
+  {
+    "id": "c01.exam_heent",
+    "category": "exam",
+    "source": "instrument",
+    "text": "Eyes, ears, nose and throat are unremarkable. No neck stiffness. No rash."
+  },
+  {
+    "id": "c01.husband_call",
+    "category": "collateral",
+    "source": "collateral",
+    "text": "Her husband agrees to speak. He has had a headache every morning this week too."
+  },
+  {
+    "id": "c01.team_ack",
+    "category": "team",
+    "source": "team",
+    "text": "Toxicology team acknowledges. Emily is moved to a monitored bay and high-flow oxygen is started."
+  },
+  {
+    "id": "c01.result_cohb",
+    "category": "result",
+    "source": "instrument",
+    "text": "Venous carboxyhaemoglobin 18.4%. Elevated. This measures how much of her haemoglobin is carrying carbon monoxide rather than oxygen."
+  },
+  {
+    "id": "c01.result_vbg",
+    "category": "result",
+    "source": "instrument",
+    "text": "Venous blood gas: pH 7.41, bicarbonate normal, lactate 1.6 mmol/L. Acid-base balance is not disturbed."
+  },
+  {
+    "id": "c01.result_panel",
+    "category": "result",
+    "source": "instrument",
+    "text": "Screening panel: full blood count, electrolytes and liver enzymes within reference range. This panel does not measure carboxyhaemoglobin."
+  },
+  {
+    "id": "c01.result_ecg",
+    "category": "result",
+    "source": "instrument",
+    "text": "Sinus tachycardia at 104 per minute. No ischaemic change."
+  },
+  {
+    "id": "c01.result_glucose",
+    "category": "result",
+    "source": "instrument",
+    "text": "Capillary glucose 5.4 mmol/L. Not low."
+  }
+]

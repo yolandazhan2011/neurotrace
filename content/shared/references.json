@@ -1,0 +1,26 @@
+[
+  {
+    "id": "ref_cdc_co_clinical",
+    "title": "Carbon monoxide poisoning: clinical guidance",
+    "publisher": "Centers for Disease Control and Prevention",
+    "url": "https://www.cdc.gov/carbon-monoxide/hcp/clinical-guidance/",
+    "claim": "Conventional pulse oximetry cannot distinguish carboxyhaemoglobin from oxyhaemoglobin, so a normal reading does not exclude carbon monoxide poisoning.",
+    "review_status": "Referenced from the design document. Not yet checked by a clinician for this project."
+  },
+  {
+    "id": "ref_msd_poisoning",
+    "title": "General principles of poisoning",
+    "publisher": "MSD Manual Professional Edition",
+    "url": "https://www.msdmanuals.com/professional/injuries-poisoning/poisoning/general-principles-of-poisoning",
+    "claim": "A standard toxicology screen cannot identify every possible poison; history and examination are frequently the most valuable tools.",
+    "review_status": "Referenced from the design document. Not yet checked by a clinician for this project."
+  },
+  {
+    "id": "ref_ahrq_stewardship",
+    "title": "Diagnostic stewardship",
+    "publisher": "Agency for Healthcare Research and Quality",
+    "url": "https://www.ahrq.gov/sites/default/files/publications2/files/dx-safety-21-diagnostic-stewardship.pdf",
+    "claim": "Excessive testing can increase diagnostic error, particularly when testing for conditions that are unlikely in the first place.",
+    "review_status": "Referenced from the design document. Not yet checked by a clinician for this project."
+  }
+]

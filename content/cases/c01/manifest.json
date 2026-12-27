@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "case_id": "c01",
+  "content_version": "1.0.0",
+  "title": "The morning headache",
+  "opening": "Emily Foster, 34, a primary school teacher, was referred to you because headaches keep coming back in the mornings. She thinks she may be coming down with something.",
+  "budget": 8,
+  "initial_facts": [
+    "c01.referral",
+    "c01.vitals",
+    "c01.history",
+    "c01.oximeter"
+  ],
+  "patient": {
+    "name": "Emily Foster",
+    "age": 34,
+    "occupation": "Primary school teacher",
+    "portrait": "res://content/cases/c01/portrait.svg"
+  },
+  "review_status": "Fictional teaching case, written for this project. Not reviewed by a clinician.",
+  "dependencies": []
+}

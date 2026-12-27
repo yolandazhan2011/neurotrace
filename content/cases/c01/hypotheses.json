@@ -1,0 +1,23 @@
+[
+  {
+    "id": "c01.hyp_co",
+    "label": "Carbon monoxide exposure from a shared indoor source",
+    "supports": ["c01.timing_away", "c01.household_headache", "c01.heating_new", "c01.result_cohb"],
+    "weakens": ["c01.exam_heent"],
+    "limitations": "A raised level shows exposure. It does not by itself show where the exposure happened."
+  },
+  {
+    "id": "c01.hyp_migraine",
+    "label": "Migraine",
+    "supports": ["c01.symptom_headache", "c01.symptom_nausea"],
+    "weakens": ["c01.timing_away", "c01.household_headache", "c01.history"],
+    "limitations": "Migraine does not run in a household, and she has never had it before."
+  },
+  {
+    "id": "c01.hyp_viral",
+    "label": "A viral illness",
+    "supports": ["c01.symptom_headache", "c01.symptom_nausea", "c01.symptom_dizziness"],
+    "weakens": ["c01.no_fever", "c01.timing_away"],
+    "limitations": "She has no fever, and a virus does not improve every morning on the way to work."
+  }
+]

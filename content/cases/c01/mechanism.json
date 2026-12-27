@@ -1,0 +1,56 @@
+{
+  "id": "c01.mech_energy",
+  "title": "Energy supply to a neural cell",
+  "baseline": "Oxygen reaches the blood, travels to the brain and is used by neural cells to make energy.",
+  "steps": [
+    {
+      "index": 1,
+      "label": "Oxygen reaches the blood",
+      "text": "Oxygen from the air crosses into the blood and binds to haemoglobin inside red blood cells."
+    },
+    {
+      "index": 2,
+      "label": "Blood carries oxygen to the brain",
+      "text": "The heart pumps that blood to the brain, where neural cells take oxygen from it."
+    },
+    {
+      "index": 3,
+      "label": "The cell makes energy from oxygen and glucose",
+      "text": "Neural cells combine oxygen with glucose to make the energy they need to keep working."
+    },
+    {
+      "index": 4,
+      "label": "Carbon monoxide takes oxygen's place",
+      "text": "Carbon monoxide binds haemoglobin more tightly than oxygen does, so fewer sites are left free to carry oxygen."
+    },
+    {
+      "index": 5,
+      "label": "Less energy, and the brain notices",
+      "text": "With less oxygen delivered, neural cells make less energy. Headache, nausea and dizziness are what that shortage looks like from the outside."
+    }
+  ],
+  "limit": "The diagram shows a dependency, not a rate. It cannot tell you how much exposure produces which symptom.",
+  "prediction": {
+    "prompt": "Carbon monoxide occupies oxygen-carrying sites on haemoglobin. What happens to a neural cell?",
+    "choices": [
+      {
+        "id": "c01.mech_less_energy",
+        "label": "Less energy is available to the cell",
+        "correct": true,
+        "why": "Fewer free haemoglobin sites mean less oxygen reaches the cell, so it makes less energy. That shortage is what links a household appliance to a morning headache."
+      },
+      {
+        "id": "c01.mech_more_energy",
+        "label": "The cell produces more energy",
+        "correct": false,
+        "why": "Carbon monoxide blocks oxygen carriage. It does not feed the cell anything."
+      },
+      {
+        "id": "c01.mech_no_change",
+        "label": "Nothing changes, because oxygen still dissolves in the blood plasma",
+        "correct": false,
+        "why": "Only a small fraction of oxygen travels dissolved in plasma. Most of it rides on haemoglobin, which is exactly what carbon monoxide occupies."
+      }
+    ]
+  }
+}
